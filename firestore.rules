@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(data) {
+      return isSignedIn() && data.userId == request.auth.uid;
+    }
+
+    match /sessions/{sessionId} {
+      allow read, write: if isOwner(resource.data || request.resource.data);
+    }
+    
+    match /bookmarks/{bookmarkId} {
+      allow read, write: if isOwner(resource.data || request.resource.data);
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

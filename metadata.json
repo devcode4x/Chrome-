@@ -1,0 +1,12 @@
+{
+  "name": "Nexus Browser",
+  "description": "A powerful, mobile-first browser suite with advanced session management, developer tools, and built-in privacy protection.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

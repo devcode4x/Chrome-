@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Session": {
+      "title": "Browser Session",
+      "description": "Stores captured session data, cookies, and tokens from the browser proxy.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "domain": { "type": "string" },
+        "cookies": { "type": "array", "items": { "type": "string" } },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userAgent": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["url", "domain", "timestamp", "userId"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User saved bookmarks.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" }
+      },
+      "required": ["url", "title", "userId"]
+    }
+  },
+  "firestore": {
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Captured browser sessions."
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": "Bookmark",
+      "description": "User bookmarks."
+    }
+  }
+}
